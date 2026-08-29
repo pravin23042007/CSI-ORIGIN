@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ── Sentinel Theme Palette: #082F49, #0E7490, #22C55E, #BAE6FD, #F0FDFF ── */
+
+@theme {
+  --color-bg-primary: #082F49;
+  --color-bg-secondary: #052033;
+  --color-bg-surface: #0C3E5E;
+  --color-bg-surface-hover: #104C73;
+  --color-bg-light: #F0FDFF;
+  --color-text-primary: #F0FDFF;
+  --color-text-secondary: #BAE6FD;
+  --color-text-muted: #7DD3FC;
+  --color-border: rgba(14, 116, 144, 0.45);
+  --color-border-light: rgba(186, 230, 253, 0.3);
+  --color-positive: #22C55E;
+  --color-positive-dim: rgba(34, 197, 94, 0.18);
+  --color-warning: #EAB308;
+  --color-warning-dim: rgba(234, 179, 8, 0.18);
+  --color-critical: #EF4444;
+  --color-critical-dim: rgba(239, 68, 68, 0.18);
+  --color-info: #0E7490;
+  --color-info-dim: rgba(14, 116, 144, 0.25);
+  --color-accent: #BAE6FD;
+  --font-sans: 'Playfair Display', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Geist Mono', monospace;
+}
+
+/* ── Global Typography & High-Visibility Building Background ─────────────── */
+
+html, body {
+  font-family: 'Playfair Display', Georgia, serif;
+  background-color: #082F49;
+  color: #F0FDFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sample Building Image Background with Enhanced Contrast & Visibility */
+.bg-custom-gradient {
+  background-image: linear-gradient(180deg, rgba(8, 47, 73, 0.55) 0%, rgba(5, 32, 51, 0.70) 100%), 
+                    url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcKyPkHU2Lpcyib_jG9282-w41PHgvCZR5k3S28zWi-iaRpdXn7w7umtImeI8re5BPQTSVhsmj2vR5GGWj-ayYbo0VOYjhN-mYwO5zQtnZ3iUQjBO0XuKUbAZjfirUiTTWMs1OM76xxC4JxfH36PeaLPCSJPA-xb260xeI--QITVddnfUlUJZtCtq15rjjEtdkI5zxNS84xJIkOkqoDC4R6czKVYQE3H5tRMbUEojlPy37Xr9NkDrY');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ── Surface Cards with Clear Translucent Glassmorphism ─────────────────── */
+
+.surface-card {
+  background-color: rgba(8, 47, 73, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(14, 116, 144, 0.5);
+  border-radius: 4px;
+}
+
+.border-hairline {
+  border-color: rgba(14, 116, 144, 0.45);
+}
+
+.border-glow:focus-within, .border-glow:hover {
+  border-color: #BAE6FD;
+  box-shadow: 0 0 14px rgba(186, 230, 253, 0.3), inset 0 0 0 1px #BAE6FD;
+}
+
+.hairline-b { border-bottom: 1px solid rgba(14, 116, 144, 0.45); }
+.hairline-r { border-right: 1px solid rgba(14, 116, 144, 0.45); }
+
+/* ── Material Symbols ─────────────────────────────────────────────────── */
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── Animated Beam Connector (Hero Interaction) ───────────────────────── */
+
+.animated-beam {
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.95), #BAE6FD, transparent);
+  background-size: 200% 100%;
+  animation: beamMove 2s linear infinite;
+}
+
+@keyframes beamMove {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.mono-val-neg { color: #EF4444; }
+.mono-val-pos { color: #22C55E; }
+
+/* ── Terminal Buttons & Scenario Chips ─────────────────────────────────── */
+
+.terminal-btn {
+  background-color: rgba(8, 47, 73, 0.7);
+  border: 1px solid rgba(186, 230, 253, 0.35);
+  transition: all 0.2s ease;
+  border-radius: 2px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.terminal-btn:hover {
+  background-color: #0E7490;
+  border-color: #BAE6FD;
+  box-shadow: 0 0 12px rgba(186, 230, 253, 0.35);
+}
+
+.chip-flow {
+  color: #22C55E;
+  border-color: #22C55E;
+  background-color: rgba(34, 197, 94, 0.16);
+}
+
+.chip-rehearse {
+  color: #BAE6FD;
+  border-color: #0E7490;
+  background-color: rgba(14, 116, 144, 0.3);
+}
+
+.chip-freeze {
+  color: #EF4444;
+  border-color: #EF4444;
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.chip-narrow {
+  color: #EAB308;
+  border-color: #EAB308;
+  background-color: rgba(234, 179, 8, 0.2);
+}
+
+/* ── Table Row Hover Effect ───────────────────────────────────────────── */
+
+.table-row-hover:hover {
+  border-left: 2px solid #22C55E;
+  background-color: rgba(14, 116, 144, 0.4);
+}
+
+/* ── Decision Badges ──────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.badge-flow { background: rgba(34, 197, 94, 0.2); color: #22C55E; border: 1px solid rgba(34, 197, 94, 0.5); }
+.badge-narrow { background: rgba(14, 116, 144, 0.3); color: #BAE6FD; border: 1px solid rgba(186, 230, 253, 0.45); }
+.badge-rehearse { background: rgba(234, 179, 8, 0.2); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.5); }
+.badge-confirm { background: rgba(234, 179, 8, 0.22); color: #FDE047; border: 1px solid rgba(234, 179, 8, 0.55); }
+.badge-escalate { background: rgba(239, 68, 68, 0.18); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+.badge-freeze { background: rgba(239, 68, 68, 0.25); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.6); font-weight: 700; }
+
+.badge-verified { background: rgba(34, 197, 94, 0.2); color: #22C55E; border: 1px solid rgba(34, 197, 94, 0.5); }
+.badge-unverified { background: rgba(234, 179, 8, 0.2); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.5); }
+.badge-blocked { background: rgba(239, 68, 68, 0.22); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.55); }
+.badge-unknown { background: rgba(14, 116, 144, 0.25); color: #BAE6FD; border: 1px solid rgba(186, 230, 253, 0.35); }
+
+.badge-active { background: rgba(34, 197, 94, 0.2); color: #22C55E; border: 1px solid rgba(34, 197, 94, 0.5); }
+.badge-watch { background: rgba(234, 179, 8, 0.2); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.5); }
+.badge-elevated { background: rgba(239, 68, 68, 0.18); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+.badge-critical { background: rgba(239, 68, 68, 0.28); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.65); }
+
+/* ── Transitions & Scrollbars ─────────────────────────────────────────── */
+
+.transition-fast {
+  transition: all 150ms ease;
+}
+
+.transition-normal {
+  transition: all 250ms ease;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(8, 47, 73, 0.4);
+}
+*::-webkit-scrollbar-thumb {
+  background: #0E7490;
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #BAE6FD;
+}
+
+/* ── Image Presentation Classes ───────────────────────────────────────── */
+
+.img-card-showcase {
+  border: 1px solid rgba(14, 116, 144, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.img-card-showcase:hover {
+  border-color: #BAE6FD;
+  box-shadow: 0 12px 32px rgba(14, 116, 144, 0.45);
+}
+
+/* ── Skeleton Loader ──────────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 62, 94, 0.6) 25%,
+    rgba(16, 76, 115, 0.8) 50%,
+    rgba(12, 62, 94, 0.6) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
